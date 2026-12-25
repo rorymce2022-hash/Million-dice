@@ -3,65 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1-in-a-Million Dice — Luck Skill Tree</title>
+  <title>1-in-a-Million Dice</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="game-wrap">
-    <header class="top-bar">
+  <main class="app">
+    <header class="header">
       <div>
+        <span id="tier-pill" class="tier-pill">Tier 1 · Sky Blue (1x)</span>
         <h1>1-in-a-Million Dice</h1>
-        <p class="subtitle">Roll 1–1,000,000, earn Luck Points, and upgrade your RNG.</p>
+        <p class="subtitle">Roll huge numbers, unlock color multipliers, and stack extra dice.</p>
       </div>
-      <div class="lp-badge" aria-live="polite">
-        <span>Luck Points</span>
-        <strong id="luck-points">0 LP</strong>
+      <div class="lp-card" aria-live="polite">
+        <span class="lp-label">Luck Points</span>
+        <strong id="luck-points" class="lp-value">0 LP</strong>
       </div>
     </header>
 
-    <button id="roll-btn" class="dice-btn" type="button" aria-label="Roll 1-in-a-million die">
-      <span class="dice-face" aria-hidden="true">🎲</span>
-      <span id="result-display" class="result-number">---</span>
-      <span class="dice-hint">Click to Roll</span>
-    </button>
+    <section class="stage">
+      <div id="dice-box" class="dice-box" role="button" tabindex="0" aria-label="Roll dice">
+        <div id="dice-tray" class="dice-tray" aria-hidden="true">
+          <span class="die-icon">🎲</span>
+        </div>
+        <div id="result-display" class="result-number">---</div>
+        <div id="breakdown-display" class="breakdown-text">1 die active · Roll 1–1,000,000</div>
+      </div>
 
-    <p id="status-msg" class="status-msg" role="status" aria-live="polite">
-      No rolls yet. Every roll earns Luck Points for your skill tree!
-    </p>
+      <div class="stage-controls">
+        <button id="roll-btn" class="primary-btn" type="button">Roll Dice</button>
+        <button id="reset-btn" class="ghost-btn" type="button">Reset Progress</button>
+      </div>
 
-    <section class="stats" aria-label="Roll statistics">
-      <div class="stat-box">
-        <span class="stat-label">Total Rolls</span>
+      <p id="status-msg" class="status-msg" role="status" aria-live="polite">
+        Ready to roll. Every roll grants Luck Points!
+      </p>
+    </section>
+
+    <section class="stats-row" aria-label="Game statistics">
+      <div class="stat-item">
+        <span>Total Rolls</span>
         <strong id="total-rolls">0</strong>
       </div>
-      <div class="stat-box">
-        <span class="stat-label">Highest Roll</span>
+      <div class="stat-item">
+        <span>Highest Roll</span>
         <strong id="best-roll">0</strong>
       </div>
-      <div class="stat-box">
-        <span class="stat-label">Rare Hits</span>
+      <div class="stat-item">
+        <span>Rare Hits</span>
         <strong id="rare-hits">0</strong>
+      </div>
+      <div class="stat-item">
+        <span>Multiplier</span>
+        <strong id="mult-display">1x</strong>
       </div>
     </section>
 
-    <section class="skill-tree" aria-label="Luck Skill Tree">
-      <div class="section-head">
-        <h2>RNG Skill Tree</h2>
-        <span id="active-perks" class="perks-summary">Range: 1 – 1,000,000</span>
+    <section class="panel" aria-label="Color multiplier progression">
+      <div class="panel-head">
+        <h2>Color Multiplier</h2>
+        <span id="color-info" class="panel-meta">Next tier boosts all LP &amp; rare rewards</span>
+      </div>
+      <div id="color-ladder" class="color-ladder"></div>
+    </section>
+
+    <section class="panel" aria-label="RNG and dice upgrades">
+      <div class="panel-head">
+        <h2>Dice &amp; RNG Upgrades</h2>
+        <span id="perks-summary" class="panel-meta">Dice: 1 · Floor: 1</span>
       </div>
       <div id="skills-grid" class="skills-grid"></div>
     </section>
 
-    <section class="history-section" aria-label="Recent rolls">
-      <h2>Recent Rolls</h2>
+    <section class="panel" aria-label="Recent rolls">
+      <div class="panel-head">
+        <h2>Recent Rolls</h2>
+        <span class="panel-meta">Last 8 rolls</span>
+      </div>
       <ul id="history-list" class="history-list">
-        <li class="empty-history">No rolls recorded yet.</li>
+        <li class="empty-msg">No rolls yet.</li>
       </ul>
     </section>
-
-    <div class="footer-actions">
-      <button id="reset-btn" class="reset-btn" type="button">Reset Everything</button>
-    </div>
   </main>
 
   <script src="script.js"></script>
